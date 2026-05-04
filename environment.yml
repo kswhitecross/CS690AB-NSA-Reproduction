@@ -1,0 +1,9 @@
+name: nsa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+# All Python dependencies are managed via pip — see README.md for the install
+# order (torch first, flash-attn second, requirements.txt last). Conda only
+# manages the interpreter so we don't fight pip on torch + CUDA wheels.

@@ -1,0 +1,37 @@
+# 366M NSA model — Triton-kernel attention impl (production).
+# Identical to naive_nsa_366m.yaml except for attn_impl. The naive variant
+# is the correctness oracle; this is what we actually pretrain.
+
+model:
+  hidden_size:           1024
+  num_hidden_layers:     28
+  num_attention_heads:   16
+  num_key_value_heads:   4
+  head_dim:              64
+  intermediate_size:     2816
+  vocab_size:            49152
+  tie_word_embeddings:   true
+  rms_norm_eps:          1.0e-5
+  initializer_range:     0.02
+
+  hidden_act:            silu
+  mlp_bias:              false
+
+  max_position_embeddings: 4096
+  rope_parameters:
+    rope_type:           default
+    rope_theta:          10000.0
+
+  attn_impl:             triton_nsa
+
+  nsa:
+    compression_block_size: 32
+    compression_stride:     16
+    selection_block_size:   64
+    selection_top_k:        8
+    window_size:            256
+    gate_per_head:          true
+    gate_init:              0.0
+
+tokenizer:
+  name: HuggingFaceTB/SmolLM2-360M

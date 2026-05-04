@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsa"
+version = "0.1.0"
+description = "From-scratch reproduction of Native Sparse Attention (Yuan et al. 2025) for UMass CS 690AB."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Kyle Whitecross", email = "kwhitecross@umass.edu" }]
+# Runtime dependencies are pinned in requirements.txt; install order matters
+# (torch first, flash-attn second). Listing them here would let pip resolve
+# them in arbitrary order and break the flash-attn build.
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nsa*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

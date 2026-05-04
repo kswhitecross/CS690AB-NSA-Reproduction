@@ -1,0 +1,42 @@
+# 366M NSA model — naive PyTorch attention impl (correctness oracle).
+# Same transformer dims as full_attention_366m.yaml; differs only in
+# attn_impl + nsa hyperparams. ~397M params (+8.6% from per-branch K/V projs).
+
+model:
+  hidden_size:           1024
+  num_hidden_layers:     28
+  num_attention_heads:   16
+  num_key_value_heads:   4
+  head_dim:              64
+  intermediate_size:     2816
+  vocab_size:            49152
+  tie_word_embeddings:   true
+  rms_norm_eps:          1.0e-5
+  initializer_range:     0.02
+
+  hidden_act:            silu
+  mlp_bias:              false
+
+  max_position_embeddings: 4096
+  rope_parameters:
+    rope_type:           default
+    rope_theta:          10000.0
+
+  attn_impl:             naive_nsa
+
+  # NSA hyperparameters. Paper defaults at 32k: l=32 d=16 l'=64 n=16 w=512.
+  # We pretrain at 4k → 16k, so n and w are halved to maintain ~11% sparsity
+  # at our reduced max context.
+  nsa:
+    compression_block_size: 32          # l
+    compression_stride:     16          # d (50% overlap)
+    selection_block_size:   64          # l'
+    selection_top_k:        8           # n  (paper 16, halved for 16k)
+    init_blocks:            1           # always-include first block (paper §4.1)
+    local_blocks:           2           # always-include 2 most-recent blocks
+    window_size:            256         # w  (paper 512, halved for 16k)
+    gate_per_head:          true        # one gate per (head, branch); paper-faithful
+    gate_init:              0.0         # sigmoid(0) → equal mixing at init
+
+tokenizer:
+  name: HuggingFaceTB/SmolLM2-360M

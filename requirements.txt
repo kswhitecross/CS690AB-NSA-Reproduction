@@ -1,0 +1,39 @@
+# Install order matters — see README.md `## Setup`.
+# These deps are NOT in this file (install separately first):
+#   - torch          (https://pytorch.org/get-started/locally/, cu128 build)
+#   - flash-attn     (https://github.com/Dao-AILab/flash-attention)
+#   - the `nsa` package itself (`pip install -e .`)
+
+# Core training stack
+transformers>=4.45.0
+tokenizers>=0.20
+datasets>=3.3.0
+accelerate>=1.0
+liger-kernel>=0.5
+einops
+numpy<2
+pyyaml
+tqdm
+wandb
+safetensors
+
+# python-edu (HuggingFaceTB/smollm-corpus) ships `blob_id` references, not
+# text — `data._load_component` and `tools/bake_python_edu.py` resolve them
+# via anonymous S3 reads against `s3://softwareheritage`. boto3 is the only
+# dep needed (gzip decompression uses the stdlib).
+boto3
+
+# Analysis / plotting (for benchmarks and report figures)
+matplotlib
+rich
+
+# Eval
+lm-eval>=0.4.7
+rouge-score
+fuzzywuzzy
+python-Levenshtein
+
+# Dev
+pytest
+pytest-xdist
+ruff

@@ -1,0 +1,32 @@
+# 110M full-attention backup.
+#
+# SmolLM2-135M's published shape is 576 hidden / 30 layers / 9 heads /
+# 3 KV heads / 1536 FFN. For this deadline backup we use a narrower,
+# NSA-friendly shape: 512 hidden / 30 layers / 8 heads / 2 KV heads /
+# 1408 FFN. This matches the 366M model's FFN ratio (2.75) while keeping
+# GQA=4 for the already-validated kernel regime. Total: ~109.7M params.
+
+model:
+  hidden_size:           512
+  num_hidden_layers:     30
+  num_attention_heads:   8
+  num_key_value_heads:   2
+  head_dim:              64
+  intermediate_size:     1408
+  vocab_size:            49152
+  tie_word_embeddings:   true
+  rms_norm_eps:          1.0e-5
+  initializer_range:     0.02
+
+  hidden_act:            silu
+  mlp_bias:              false
+
+  max_position_embeddings: 4096
+  rope_parameters:
+    rope_type:           default
+    rope_theta:          10000.0
+
+  attn_impl:             full
+
+tokenizer:
+  name: HuggingFaceTB/SmolLM2-360M

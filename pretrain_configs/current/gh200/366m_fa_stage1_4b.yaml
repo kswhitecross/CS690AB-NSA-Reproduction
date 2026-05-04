@@ -1,0 +1,74 @@
+stage: 1
+context_length: 4096
+total_tokens: 4_000_000_000
+seed: 42
+data_seed: 43
+use_liger: true
+wandb_project: nsa-reproduction
+wandb_entity: null
+
+diagnostics:
+  metrics_jsonl: true
+  print_metrics_json: true
+  fail_on_nonfinite_loss: true
+  fail_on_nonfinite_grad_norm: true
+
+dataset:
+  type:           interleaved
+  streaming:      true
+  pack_sequences: true
+  shuffle_buffer: 10000
+  components:
+    - name:        HuggingFaceTB/smollm-corpus
+      config:      fineweb-edu-dedup
+      split:       train
+      probability: 0.85
+    - name:        HuggingFaceTB/smollm-corpus
+      config:      cosmopedia-v2
+      split:       train
+      probability: 0.13
+    - path:        ./datasets/python-edu/shard-*.parquet
+      split:       train
+      probability: 0.02
+
+training_args:
+  output_dir: ./checkpoints/stage1/{run_name}
+  logging_strategy: steps
+  logging_steps: 10
+  logging_first_step: true
+  logging_nan_inf_filter: false
+  disable_tqdm: true
+  include_num_input_tokens_seen: all
+  save_strategy: steps
+  save_steps: 500
+  save_total_limit: 10
+
+  per_device_train_batch_size: 16
+  gradient_accumulation_steps: 8
+
+  optim: adamw_torch_fused
+  learning_rate: 5.0e-4
+  weight_decay: 0.1
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_epsilon: 1.0e-8
+  max_grad_norm: 1.0
+
+  lr_scheduler_type: cosine_with_min_lr
+  lr_scheduler_kwargs:
+    min_lr_rate: 0.1
+  warmup_steps: 1200
+
+  bf16: true
+  gradient_checkpointing: false
+  gradient_checkpointing_kwargs:
+    use_reentrant: false
+
+  dataloader_num_workers: 8
+  dataloader_pin_memory: true
+  remove_unused_columns: false
+
+  seed: 42
+  data_seed: 43
+  report_to: [wandb]
+  run_name: "stage1-{run_name}"

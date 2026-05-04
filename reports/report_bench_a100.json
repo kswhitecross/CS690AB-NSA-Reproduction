@@ -1,0 +1,337 @@
+{
+  "device": "NVIDIA A100-SXM4-80GB",
+  "cap": [
+    8,
+    0
+  ],
+  "torch": "2.11.0+cu128",
+  "shapes": {
+    "B": 1,
+    "H_q": 16,
+    "H_kv": 4,
+    "D": 64,
+    "hidden": 1024
+  },
+  "nsa_hparams": {
+    "l": 32,
+    "d": 16,
+    "l_prime": 64,
+    "n": 8,
+    "w": 256,
+    "init_blocks": 1,
+    "local_blocks": 2
+  },
+  "bench": {
+    "warmup": 3,
+    "iters": 10,
+    "dtype": "bf16"
+  },
+  "contexts": {
+    "1024": {
+      "layer": {
+        "full_cuda_fa2": {
+          "fwd_ms": 0.3238749923184514,
+          "fwdbwd_ms": 1.1009294539690018,
+          "peak_bytes": 73303552
+        },
+        "full_triton_fa2": {
+          "fwd_ms": 0.37584902020171285,
+          "fwdbwd_ms": 1.2979429448023438,
+          "peak_bytes": 66487808
+        },
+        "triton_nsa": {
+          "fwd_ms": 2.443192061036825,
+          "fwdbwd_ms": 7.812308962456882,
+          "peak_bytes": 94330880
+        },
+        "triton_nsa_chunked": {
+          "fwd_ms": 2.4566790089011192,
+          "fwdbwd_ms": 9.334336500614882,
+          "peak_bytes": 94330880
+        }
+      },
+      "kernel": {
+        "ours_selection": {
+          "fwd_ms": 0.22723653819411993,
+          "fwdbwd_ms": 3.429666976444423,
+          "peak_bytes": 32085504
+        },
+        "triton_fa2": {
+          "fwd_ms": 0.0974169815890491,
+          "fwdbwd_ms": 0.6460220320150256,
+          "peak_bytes": 33554944
+        },
+        "cuda_fa2": {
+          "fwd_ms": 0.08893251651898026,
+          "fwdbwd_ms": 0.5183100001886487,
+          "peak_bytes": 40903680
+        },
+        "compression": {
+          "fwd_ms": 0.08962844731286168,
+          "fwdbwd_ms": 0.9450574871152639,
+          "peak_bytes": 30144512
+        },
+        "window": {
+          "fwd_ms": 0.07103098323568702,
+          "fwdbwd_ms": 0.554743513930589,
+          "peak_bytes": 40903680
+        }
+      }
+    },
+    "4096": {
+      "layer": {
+        "full_cuda_fa2": {
+          "fwd_ms": 0.5981364520266652,
+          "fwdbwd_ms": 2.407118969131261,
+          "peak_bytes": 157320704
+        },
+        "full_triton_fa2": {
+          "fwd_ms": 0.7677294779568911,
+          "fwdbwd_ms": 2.841759007424116,
+          "peak_bytes": 130057728
+        },
+        "triton_nsa": {
+          "fwd_ms": 2.987484447658062,
+          "fwdbwd_ms": 10.276117478497326,
+          "peak_bytes": 227090432
+        },
+        "triton_nsa_chunked": {
+          "fwd_ms": 3.0892069335095584,
+          "fwdbwd_ms": 11.672381544485688,
+          "peak_bytes": 227090432
+        }
+      },
+      "kernel": {
+        "ours_selection": {
+          "fwd_ms": 0.7068539853207767,
+          "fwdbwd_ms": 6.413348542992026,
+          "peak_bytes": 74160640
+        },
+        "triton_fa2": {
+          "fwd_ms": 0.4455065354704857,
+          "fwdbwd_ms": 1.7718849703669548,
+          "peak_bytes": 79954432
+        },
+        "cuda_fa2": {
+          "fwd_ms": 0.33396552316844463,
+          "fwdbwd_ms": 1.0334154940210283,
+          "peak_bytes": 107750400
+        },
+        "compression": {
+          "fwd_ms": 0.10457198368385434,
+          "fwdbwd_ms": 0.9815374505706131,
+          "peak_bytes": 66320384
+        },
+        "window": {
+          "fwd_ms": 0.11546548921614885,
+          "fwdbwd_ms": 0.5212074611335993,
+          "peak_bytes": 107750400
+        }
+      }
+    },
+    "8192": {
+      "layer": {
+        "full_cuda_fa2": {
+          "fwd_ms": 1.7037754878401756,
+          "fwdbwd_ms": 5.462709988933057,
+          "peak_bytes": 267945472
+        },
+        "full_triton_fa2": {
+          "fwd_ms": 2.4427924654446542,
+          "fwdbwd_ms": 7.638461946044117,
+          "peak_bytes": 213419520
+        },
+        "triton_nsa": {
+          "fwd_ms": 4.147143510635942,
+          "fwdbwd_ms": 15.094517497345805,
+          "peak_bytes": 401612800
+        },
+        "triton_nsa_chunked": {
+          "fwd_ms": 4.2968144989572465,
+          "fwdbwd_ms": 18.13480450073257,
+          "peak_bytes": 401612800
+        }
+      },
+      "kernel": {
+        "ours_selection": {
+          "fwd_ms": 1.3771459925919771,
+          "fwdbwd_ms": 10.657088016159832,
+          "peak_bytes": 130260480
+        },
+        "triton_fa2": {
+          "fwd_ms": 1.4585669850930572,
+          "fwdbwd_ms": 6.217336980625987,
+          "peak_bytes": 141820416
+        },
+        "cuda_fa2": {
+          "fwd_ms": 0.998388510197401,
+          "fwdbwd_ms": 3.259565040934831,
+          "peak_bytes": 196879360
+        },
+        "compression": {
+          "fwd_ms": 0.16587047139182687,
+          "fwdbwd_ms": 0.9838410187512636,
+          "peak_bytes": 114554880
+        },
+        "window": {
+          "fwd_ms": 0.17189548816531897,
+          "fwdbwd_ms": 0.6790310144424438,
+          "peak_bytes": 196879360
+        }
+      }
+    },
+    "16384": {
+      "layer": {
+        "full_cuda_fa2": {
+          "fwd_ms": 3.981402493081987,
+          "fwdbwd_ms": 13.601576967630535,
+          "peak_bytes": 489195008
+        },
+        "full_triton_fa2": {
+          "fwd_ms": 6.272127502597868,
+          "fwdbwd_ms": 26.179789507295936,
+          "peak_bytes": 380143104
+        },
+        "triton_nsa": {
+          "fwd_ms": 7.436858024448156,
+          "fwdbwd_ms": 29.098030470777303,
+          "peak_bytes": 754712576
+        },
+        "triton_nsa_chunked": {
+          "fwd_ms": 8.018489519599825,
+          "fwdbwd_ms": 30.409137019887567,
+          "peak_bytes": 754712576
+        }
+      },
+      "kernel": {
+        "ours_selection": {
+          "fwd_ms": 2.703841542825103,
+          "fwdbwd_ms": 20.108761498704553,
+          "peak_bytes": 242460160
+        },
+        "triton_fa2": {
+          "fwd_ms": 5.308886000420898,
+          "fwdbwd_ms": 23.571525991428643,
+          "peak_bytes": 265552384
+        },
+        "cuda_fa2": {
+          "fwd_ms": 3.400275483727455,
+          "fwdbwd_ms": 11.438824993092567,
+          "peak_bytes": 376046592
+        },
+        "compression": {
+          "fwd_ms": 0.37986348615959287,
+          "fwdbwd_ms": 1.6733085503801703,
+          "peak_bytes": 211023872
+        },
+        "window": {
+          "fwd_ms": 0.2866515424102545,
+          "fwdbwd_ms": 1.0442249476909637,
+          "peak_bytes": 376046592
+        }
+      }
+    },
+    "32768": {
+      "layer": {
+        "full_cuda_fa2": {
+          "fwd_ms": 13.109076477121562,
+          "fwdbwd_ms": 46.62199201993644,
+          "peak_bytes": 931694080
+        },
+        "full_triton_fa2": {
+          "fwd_ms": 22.13037700857967,
+          "fwdbwd_ms": 101.64778999751434,
+          "peak_bytes": 713590272
+        },
+        "triton_nsa": {
+          "fwd_ms": 16.72610396053642,
+          "fwdbwd_ms": 58.521327504422516,
+          "peak_bytes": 1751169536
+        },
+        "triton_nsa_chunked": {
+          "fwd_ms": 16.881694027688354,
+          "fwdbwd_ms": 59.88544045249,
+          "peak_bytes": 1458176000
+        }
+      },
+      "kernel": {
+        "ours_selection": {
+          "fwd_ms": 6.6957189701497555,
+          "fwdbwd_ms": 36.27844498259947,
+          "peak_bytes": 466945536
+        },
+        "triton_fa2": {
+          "fwd_ms": 20.405380986630917,
+          "fwdbwd_ms": 96.04551596567035,
+          "peak_bytes": 513016320
+        },
+        "cuda_fa2": {
+          "fwd_ms": 12.583384988829494,
+          "fwdbwd_ms": 43.19465404842049,
+          "peak_bytes": 731653120
+        },
+        "compression": {
+          "fwd_ms": 1.1602109880186617,
+          "fwdbwd_ms": 5.122045520693064,
+          "peak_bytes": 403961856
+        },
+        "window": {
+          "fwd_ms": 0.5253549898043275,
+          "fwdbwd_ms": 1.9539975328370929,
+          "peak_bytes": 731653120
+        }
+      }
+    },
+    "65536": {
+      "layer": {
+        "full_cuda_fa2": {
+          "fwd_ms": 47.15921200113371,
+          "fwdbwd_ms": 173.00264502409846,
+          "peak_bytes": 1816692224
+        },
+        "full_triton_fa2": {
+          "fwd_ms": 83.35396950133145,
+          "fwdbwd_ms": 408.50223298184574,
+          "peak_bytes": 1380484608
+        },
+        "triton_nsa": {
+          "fwd_ms": 44.250667036976665,
+          "fwdbwd_ms": 136.33978395955637,
+          "peak_bytes": 5599986688
+        },
+        "triton_nsa_chunked": {
+          "fwd_ms": 45.17734097316861,
+          "fwdbwd_ms": 137.98048853641376,
+          "peak_bytes": 2859610112
+        }
+      },
+      "kernel": {
+        "ours_selection": {
+          "fwd_ms": 13.86139151873067,
+          "fwdbwd_ms": 74.06303897732869,
+          "peak_bytes": 915658240
+        },
+        "triton_fa2": {
+          "fwd_ms": 79.98253498226404,
+          "fwdbwd_ms": 409.0896995039657,
+          "peak_bytes": 1007944192
+        },
+        "cuda_fa2": {
+          "fwd_ms": 48.26984496321529,
+          "fwdbwd_ms": 168.43017900828272,
+          "peak_bytes": 1444684800
+        },
+        "compression": {
+          "fwd_ms": 4.2125144973397255,
+          "fwdbwd_ms": 18.716467020567507,
+          "peak_bytes": 789841408
+        },
+        "window": {
+          "fwd_ms": 1.0065384558402002,
+          "fwdbwd_ms": 3.779531514737755,
+          "peak_bytes": 1444684800
+        }
+      }
+    }
+  }
+}

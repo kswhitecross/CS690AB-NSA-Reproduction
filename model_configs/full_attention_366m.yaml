@@ -1,0 +1,37 @@
+# 366M full-attention baseline.
+# SmolLM-360M aspect ratio with NSA-kernel-friendly head counts (16 query
+# heads, GQA ratio 4 — both powers of 2 to give clean Triton block sizes
+# in the selection kernel and meaningful query-head amortization per
+# group). Same architecture (hidden / layers / FFN) as the NSA model so
+# the two are directly comparable apart from the attention path.
+
+model:
+  # Transformer dims
+  hidden_size:           1024
+  num_hidden_layers:     28
+  num_attention_heads:   16
+  num_key_value_heads:   4              # GQA ratio 4
+  head_dim:              64
+  intermediate_size:     2816           # ≈ 8/3 × hidden, mult of 256
+  vocab_size:            49152          # SmolLM tokenizer
+  tie_word_embeddings:   true
+  rms_norm_eps:          1.0e-5
+  initializer_range:     0.02
+
+  # MLP
+  hidden_act:            silu
+  mlp_bias:              false
+
+  # Position embedding. Stage 2 overrides rope_parameters for YaRN extension.
+  # transformers v5 unifies RoPE config under a single `rope_parameters` dict.
+  max_position_embeddings: 4096
+  rope_parameters:
+    rope_type:           default
+    rope_theta:          10000.0
+
+  # Attention impl. NSA-specific fields are absent here — they live in the
+  # naive_nsa_*.yaml / triton_nsa_*.yaml siblings.
+  attn_impl:             full
+
+tokenizer:
+  name: HuggingFaceTB/SmolLM2-360M     # 49152-token BPE vocab
